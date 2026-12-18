@@ -1,0 +1,92 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 단어장</title><style>body{font:16px system-ui;background:#f5f6fa;color:#202532;margin:0}main{max-width:520px;margin:auto;padding:24px}button,select{font:inherit;border:1px solid #ddd;background:white;border-radius:12px;padding:12px;cursor:pointer}nav{display:flex;gap:6px;flex-wrap:wrap}.active{background:#243b66;color:white}#card{background:white;border-radius:24px;min-height:240px;display:grid;place-content:center;text-align:center;box-shadow:0 4px 20px #0001;cursor:pointer;padding:20px}#word{font-size:34px;font-weight:700;overflow-wrap:anywhere}#meaning{font-size:22px;margin-top:18px} .row{display:flex;gap:10px;justify-content:space-between;margin:16px 0}.row button{flex:1}small{color:#687080}progress{width:100%;accent-color:#243b66}#star{color:#b8860b}h1{font-size:25px}#list div{padding:12px;border-bottom:1px solid #ddd}body{background:#f3f5fb;color:#172952}main{padding:16px}button,select,#card{touch-action:manipulation;color:inherit}nav button{flex:1;padding:12px 2px;white-space:nowrap}.active,#known{background:#344bce;color:white}#wrong{color:#ab3838}#star{flex:0 0 52px;font-size:24px;padding:4px}#hint{margin-top:20px}.row{align-items:center;margin:12px 0}.row button{min-height:44px}#card{min-height:clamp(144px,27vh,260px)}#meaning:empty{display:none}#meaning{font-size:20px}#count{font-weight:bold}h1{margin:10px 0 18px}#showlist,#reset{font-size:14px;padding:8px}#storage{font-size:12px}</style><main><h1>나의 토익 단어장</h1><nav id="days"></nav><div class="row"><select id="mode"><option value="study">학습하기</option><option value="wrong">오답 복습</option><option value="star">★ 즐겨찾기</option><option value="all">전체 다시 보기</option></select><button id="shuffle">섞기</button></div><small id="stats"></small><progress id="progress"></progress><div class="row"><small id="count"></small><button id="star" aria-label="즐겨찾기">☆</button></div><div id="card" role="button" tabindex="0"><div id="word"></div><div id="meaning"></div><small id="hint">터치해서 뜻 확인</small></div><div class="row"><button id="wrong">✕ 몰라요</button><button id="known">✓ 알아요</button></div><div class="row"><button id="showlist">단어 목록</button><button id="reset">학습 기록 초기화</button></div><div id="list" hidden></div><small id="storage"></small></main><script>
+const raw=`participant|명사|참가자, 참여자
+illegal|형용사|불법적인
+exceedingly|부사|대단히, 매우
+rearrange|동사|재배열하다, 재정리하다
+arbitration|명사|중재, 조정
+complementary|형용사|보완적인
+adverse|형용사|불리한, 부정적인
+adorn|동사|장식하다
+censorship|명사|검열
+acute|형용사|심각한, 극심한
+arouse|동사|불러일으키다, 자극하다
+extent|명사|정도, 범위
+bilateral|형용사|양측의, 쌍방의
+certify|동사|증명하다
+friction|명사|마찰, 불화
+delinquent|형용사|체납 중인, 연체된
+deplete|동사|고갈시키다
+implication|명사|영향, 함축적 의미
+exclusionary|형용사|배타적인
+elicit|동사|이끌어 내다, 유도하다
+ledger|명사|회계 장부
+furnished|형용사|가구가 비치된
+fabricate|동사|조작하다, 날조하다
+momentum|명사|추진력, 탄력
+inclement|형용사|날씨가 험악한, 궂은
+impede|동사|방해하다, 지연시키다
+transit|명사|운송, 수송, 통과
+succinct|형용사|간결한
+jeopardize|동사|위태롭게 하다
+acquaintance|명사|아는 사람, 지인
+prerequisite|명사·형용사|필수 조건; 필수적인
+crucial|형용사|중요한, 결정적인
+overly|부사|지나치게
+display|동사·명사|전시하다, 진열하다; 전시
+audit|명사·동사|회계 감사; 감사하다
+adjacent|형용사|인접한
+appropriately|부사|적절하게
+affirm|동사|단언하다, 확인하다
+dedication|명사|헌신, 전념
+brisk|형용사|활발한, 활기찬
+collide|동사|충돌하다
+expansion|명사|확장, 팽창
+collaborative|형용사|협력적인
+defer|동사|연기하다, 미루다
+glance|명사·동사|흘끗 봄; 흘끗 보다
+debatable|형용사|논쟁의 여지가 있는
+embark|동사|착수하다, 시작하다
+inconsistency|명사|불일치, 모순
+fierce|형용사|격렬한, 치열한
+extend|동사|연장하다, 확장하다
+liability|명사|책임, 채무
+inclined|형용사|~하고 싶어 하는, ~하는 경향이 있는
+flourish|동사|번창하다, 번성하다
+occupant|명사|점유자, 거주자
+lucrative|형용사|수익성이 좋은
+improvise|동사|즉흥적으로 하다
+remittance|명사|송금액, 송금
+susceptible|형용사|영향을 받기 쉬운, 취약한
+liquidate|동사|청산하다, 현금화하다
+transmission|명사|전송, 전달
+wing|명사|별관, 날개
+acceptable|형용사|받아들일 수 있는
+parallel|명사·형용사|유사점; 평행한, 유사한
+abate|동사|약해지다, 완화되다
+catastrophe|명사|대재앙, 대참사
+align|동사|정렬하다, 입장을 같이하다
+assuredly|부사|확실히, 틀림없이
+ascertain|동사|확인하다, 알아내다
+discrepancy|명사|불일치, 차이
+cautious|형용사|조심스러운, 신중한
+defy|동사|반항하다, 거역하다
+equality|명사|평등, 동등
+definitive|형용사|확정적인, 최종적인
+embrace|동사|받아들이다, 포용하다
+gratitude|명사|감사, 고마움
+exceptional|형용사|뛰어난, 예외적인
+familiarize|동사|익숙하게 하다, 숙지시키다
+increment|명사|증가, 증가분
+inexact|형용사|부정확한
+inaugurate|동사|개시하다, 개장식을 거행하다
+litigation|명사|소송, 고소
+lax|형용사|느슨한, 엄격하지 않은
+magnify|동사|확대하다
+occurrence|명사|발생, 사건
+restrictive|형용사|제한적인, 규제하는
+recline|동사|뒤로 기대다, 눕다
+persistence|명사|끈기, 지속성
+temporarily|부사|일시적으로
+subsequent|형용사|그다음의, 이후의
+transparency|명사|투명성`;
+const words=raw.split('\n').map((s,i)=>{let [w,p,m]=s.split('|');return {w,p,m,d:1+Math.floor(i/30)}}), $=id=>document.getElementById(id);let data={ratings:{},stars:{}},day=0,q=[],flip=false;try{data=JSON.parse(localStorage.getItem('toeic90')||'null')||data}catch(e){}function save(){try{localStorage.setItem('toeic90',JSON.stringify(data));$('storage').textContent='이 브라우저에 학습 기록 저장됨'}catch(e){$('storage').textContent='이 환경에서는 기록을 영구 저장할 수 없습니다'}}function pool(){return words.filter(x=>!day||x.d===day)}function start(){let m=$('mode').value;data.day=day;data.mode=m;save();q=pool().filter(x=>m==='all'||m==='star'&&data.stars[x.w]||m==='wrong'&&data.ratings[x.w]==='wrong'||m==='study'&&data.ratings[x.w]!=='known');flip=false;render()}function render(){let p=pool(),k=p.filter(x=>data.ratings[x.w]==='known').length,r=p.filter(x=>data.ratings[x.w]==='wrong').length,s=p.filter(x=>data.stars[x.w]).length;$('stats').textContent=`암기 ${k}/${p.length} · 오답 ${r} · 별표 ${s}`;$('progress').max=p.length;$('progress').value=k;let x=q[0];$('count').textContent=`남은 카드 ${q.length}`;$('word').textContent=x?x.w:($('mode').value==='star'?'즐겨찾기 끝':$('mode').value==='wrong'?'남은 오답이 없어요':'학습 완료!');$('meaning').textContent=x&&flip?x.p+' · '+x.m:'';$('hint').textContent=x?(flip?'터치해서 단어 보기':'터치해서 뜻 확인'):'오답 복습 또는 다른 학습 모드를 선택하세요';$('star').textContent=x&&data.stars[x.w]?'★':'☆';$('star').disabled=!x;$('known').disabled=$('wrong').disabled=!x;document.querySelectorAll('#days button').forEach((b,i)=>b.classList.toggle('active',i===day));if(!$('list').hidden)list()}function rate(v){if(!q.length)return;let item=q.shift();data.ratings[item.w]=v;if(v==='wrong')q.push(item);save();flip=false;render()}function list(){let m=$('mode').value;$('list').replaceChildren(...pool().filter(x=>m==='star'?data.stars[x.w]:m==='wrong'?data.ratings[x.w]==='wrong':true).map(x=>{let e=document.createElement('div');e.textContent=`${data.stars[x.w]?'★ ':''}${x.w} — ${x.p} · ${x.m}`;return e}))}['전체','DAY 1','DAY 2','DAY 3'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{day=i;$('mode').value='study';start()};$('days').append(b)});$('mode').onchange=start;$('card').onclick=()=>{flip=!flip;render()};$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('card').click()}};$('star').onclick=()=>{if(q.length){let w=q[0].w;data.stars[w]=!data.stars[w];save();if($('mode').value==='star'&&!data.stars[w]){q.shift();flip=false}render()}};$('known').onclick=()=>rate('known');$('wrong').onclick=()=>rate('wrong');$('shuffle').onclick=()=>{for(let i=q.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}flip=false;render()};$('showlist').onclick=()=>{$('list').hidden=!$('list').hidden;list()};$('reset').onclick=()=>{if(confirm('암기 및 오답 기록을 초기화할까요? 별표는 유지됩니다.')){data.ratings={};save();start()}};day=data.day||0;$('mode').value=data.mode||'study';start();</script></html>
